@@ -1,17 +1,8 @@
-# Face Recognition Service with Vector Search
+# Face recognition API and vector search
 
-This repository contains an experimental face-recognition backend that combines GPU-based face processing with vector similarity search and a web API. It includes application code, database migrations, Docker deployment material, and Qdrant integration used during development.
+The [vision service](Face_ai/main.py) processes images. The [backend](backend/app/main.py) exposes the [API routes](backend/app/api.py). Qdrant holds vectors for similarity search, while Alembic manages the relational schema.
 
-## Components
-
-The working tree contains:
-
-- a backend API service;
-- face-processing modules;
-- Qdrant vector search;
-- database migrations through Alembic;
-- Docker/GPU execution paths;
-- utilities for generating and testing detection records.
+For a local test, start with an isolated database and a new vector collection. The [synthetic detection generator](generate_fake_detections.py) is a starting point for checking the API independently of camera capture. Review its target configuration before writing any records.
 
 ## Development Services
 
@@ -24,11 +15,6 @@ The project explores end-to-end integration of face detection/recognition, embed
 ## Privacy and Data Handling
 
 Face images, embeddings, identity metadata, and application databases are sensitive biometric data. Public repositories should contain only synthetic or explicitly shareable examples. Local Qdrant storage and application database files should be excluded from version control for a public research portfolio.
-
-
-## Goal
-
-The system combines face detection and embedding extraction with Qdrant similarity search and API/database services for recognition-oriented experiments.
 
 ## Installation
 
@@ -44,6 +30,6 @@ uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 
 The included `Dockerfile` is an alternative for environments with the required GPU runtime.
 
-## Working with the Repository
+## Running a local experiment
 
 The primary API is under `backend/app/`; database migrations use Alembic; `Face_ai/` contains face-processing code. Configure model paths and a new, private database before use. Do not run experiments against the committed SQLite or Qdrant data until its provenance and consent status have been verified.
